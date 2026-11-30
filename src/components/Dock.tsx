@@ -22,8 +22,6 @@ interface Item {
   b: string
   section?: string
   external?: boolean
-  /** Real image instead of a glyph: a CSS background (sprite tile or picture). */
-  art?: string
 }
 
 const BASE = 48
@@ -31,10 +29,10 @@ const PEAK = 74
 const RANGE = 120
 
 const SECTION_ITEMS: Item[] = [
-  { label: 'research', href: '#research', section: 'research', icon: FlaskConical, a: '#7fb8ff', b: '#1f6fe0', art: "url('/img/patches.webp') 45.45% 0 / 1200% 100%" },
-  { label: 'al-jawf map', href: '#map', section: 'map', icon: Satellite, a: '#6fe0c4', b: '#12957c', art: "url('/img/patches.webp') 0% 0 / 1200% 100%" },
-  { label: 'shipped', href: '#shipped', section: 'shipped', icon: Package, a: '#ffc878', b: '#e07b12', art: "url('/img/patches.webp') 9.09% 0 / 1200% 100%" },
-  { label: 'about', href: '#about', section: 'about', icon: Notebook, a: '#c9a2ff', b: '#7a45d6', art: "url('/favicon.svg?v=2') center / cover" },
+  { label: 'research', href: '#research', section: 'research', icon: FlaskConical, a: '#7fb8ff', b: '#1f6fe0' },
+  { label: 'al-jawf map', href: '#map', section: 'map', icon: Satellite, a: '#6fe0c4', b: '#12957c' },
+  { label: 'shipped', href: '#shipped', section: 'shipped', icon: Package, a: '#ffc878', b: '#e07b12' },
+  { label: 'about', href: '#about', section: 'about', icon: Notebook, a: '#c9a2ff', b: '#7a45d6' },
   { label: 'contact', href: '#contact', section: 'contact', icon: Mail, a: '#ff9aa8', b: '#d82f4a' },
 ]
 
@@ -110,7 +108,7 @@ function DockItem({
           } as React.CSSProperties
         }
       >
-        {item.art ? <span className="absolute inset-0" style={{ background: item.art }} aria-hidden="true" /> : <Icon aria-hidden="true" />}
+        <Icon aria-hidden="true" />
       </motion.span>
       {active && <span className="dock-dot" aria-hidden="true" />}
     </a>
