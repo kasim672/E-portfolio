@@ -8,7 +8,7 @@ import {
   useTransform,
   type MotionValue,
 } from 'framer-motion'
-import { FlaskConical, Mail, Notebook, Package, Satellite } from 'lucide-react'
+import { Earth, Mail, MessageSquareText, Microscope, Rocket, UserRound } from 'lucide-react'
 import { contact } from '../data/portfolio'
 import { GitHubIcon, LinkedInIcon } from './icons/SocialIcons'
 
@@ -20,6 +20,8 @@ interface Item {
   icon: IconType
   a: string
   b: string
+  /** Glyph colour. */
+  fg?: string
   section?: string
   external?: boolean
 }
@@ -29,17 +31,17 @@ const PEAK = 74
 const RANGE = 120
 
 const SECTION_ITEMS: Item[] = [
-  { label: 'research', href: '#research', section: 'research', icon: FlaskConical, a: '#7fb8ff', b: '#1f6fe0' },
-  { label: 'al-jawf map', href: '#map', section: 'map', icon: Satellite, a: '#6fe0c4', b: '#12957c' },
-  { label: 'shipped', href: '#shipped', section: 'shipped', icon: Package, a: '#ffc878', b: '#e07b12' },
-  { label: 'about', href: '#about', section: 'about', icon: Notebook, a: '#c9a2ff', b: '#7a45d6' },
-  { label: 'contact', href: '#contact', section: 'contact', icon: Mail, a: '#ff9aa8', b: '#d82f4a' },
+  { label: 'research', href: '#research', section: 'research', icon: Microscope, a: '#3a3a3c', b: '#1c1c1e', fg: '#30d158' },
+  { label: 'al-jawf map', href: '#map', section: 'map', icon: Earth, a: '#3a3a3c', b: '#1c1c1e', fg: '#64d2ff' },
+  { label: 'shipped', href: '#shipped', section: 'shipped', icon: Rocket, a: '#3a3a3c', b: '#1c1c1e', fg: '#ff9f0a' },
+  { label: 'about', href: '#about', section: 'about', icon: UserRound, a: '#3a3a3c', b: '#1c1c1e', fg: '#bf5af2' },
+  { label: 'contact', href: '#contact', section: 'contact', icon: MessageSquareText, a: '#3a3a3c', b: '#1c1c1e', fg: '#ff453a' },
 ]
 
 const LINK_ITEMS: Item[] = [
-  { label: 'github', href: contact.github, icon: GitHubIcon, a: '#6b6f78', b: '#24262b', external: true },
-  { label: 'linkedin', href: contact.linkedin, icon: LinkedInIcon, a: '#6cb4f5', b: '#0a66c2', external: true },
-  { label: 'email', href: `mailto:${contact.email}`, icon: Mail, a: '#9aa4b2', b: '#566070' },
+  { label: 'github', href: contact.github, icon: GitHubIcon, a: '#24292f', b: '#0d1117', fg: '#ffffff', external: true },
+  { label: 'linkedin', href: contact.linkedin, icon: LinkedInIcon, a: '#0a66c2', b: '#0a66c2', fg: '#ffffff', external: true },
+  { label: 'email', href: `mailto:${contact.email}`, icon: Mail, a: '#ea4335', b: '#c5221f', fg: '#ffffff' },
 ]
 
 function DockItem({
@@ -103,6 +105,7 @@ function DockItem({
           {
             '--dock-a': item.a,
             '--dock-b': item.b,
+            color: item.fg ?? '#fff',
             width: magnify ? size : BASE,
             height: magnify ? size : BASE,
           } as React.CSSProperties
