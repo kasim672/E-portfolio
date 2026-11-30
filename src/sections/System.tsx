@@ -1,6 +1,5 @@
 import { GelButton } from '../components/GelButton'
 import { GitHubIcon, LinkedInIcon } from '../components/icons/SocialIcons'
-import { LossMark } from '../components/LossMark'
 import { Window } from '../components/Window'
 import { contact, person, requirements, system } from '../data/portfolio'
 
@@ -8,9 +7,14 @@ function AboutThisKasim() {
   return (
     <Window title="about this kasim">
       <div className="flex flex-col items-center gap-7 px-6 py-8 sm:flex-row sm:items-start sm:gap-9 sm:px-9">
-        <div className="orb shrink-0" aria-hidden>
-          <LossMark size={64} strokeWidth={3} />
-        </div>
+        <img
+          src="/favicon.svg?v=2"
+          width={132}
+          height={132}
+          alt=""
+          className="shrink-0 drop-shadow-[0_14px_22px_rgb(20_70_160_/_0.35)]"
+          draggable={false}
+        />
         <div className="min-w-0 flex-1">
           <h3 className="text-[30px] font-[720] leading-none tracking-[-0.03em]">{person.fullName}</h3>
           <p className="mt-2 text-[14px] text-ink-3">version 3 · third year · {person.role}</p>

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { BatteryMedium, ChevronDown, Wifi } from 'lucide-react'
 import { contact, nav, person } from '../data/portfolio'
 import { useClock } from '../lib/useClock'
-import { LossMark } from './LossMark'
 
 function AppMenu() {
   const [open, setOpen] = useState(false)
@@ -69,7 +68,7 @@ export function MenuBar() {
       </div>
 
       <a href="#top" className="menubar-mark" aria-label="back to top">
-        <LossMark size={32} />
+        <img src="/favicon.svg?v=2" width={26} height={26} alt="" className="block" draggable={false} />
       </a>
 
       <div className="ml-auto flex items-center gap-4 text-[#565656]">
