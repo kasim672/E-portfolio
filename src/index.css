@@ -2,6 +2,7 @@
 @import './styles/chrome.css';
 @import './styles/desk.css';
 @import './styles/sections.css';
+@import './styles/mail.css';
 
 @theme {
   --font-sans: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;

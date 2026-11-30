@@ -3,6 +3,7 @@ import { GelButton } from '../components/GelButton'
 import { GitHubIcon, LinkedInIcon } from '../components/icons/SocialIcons'
 import { Window } from '../components/Window'
 import { contact, nav } from '../data/portfolio'
+import { ContactForm } from './ContactForm'
 
 export function Contact() {
   return (
@@ -46,6 +47,7 @@ export function Contact() {
           works on my gpu
         </span>
       </div>
+      <ContactForm />
     </section>
   )
 }

@@ -1,0 +1,128 @@
+@layer components {
+  .mail-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--color-line);
+    background: linear-gradient(180deg, #fafafa, #f2f2f2);
+  }
+
+  .mail-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 46px;
+    margin: 0;
+    padding: 10px 20px;
+    border: 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .mail-label {
+    flex: none;
+    width: 74px;
+    padding-top: 3px;
+    color: var(--color-ink-3);
+    font-size: 14px;
+    text-align: right;
+  }
+
+  .mail-to {
+    padding-top: 3px;
+    font-size: 15px;
+  }
+
+  .mail-input {
+    width: 100%;
+    padding: 2px 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--color-ink);
+    font-size: 15px;
+  }
+
+  .mail-input::placeholder,
+  .mail-body::placeholder {
+    color: #9a9a9a;
+  }
+
+  .mail-input[aria-invalid='true'] {
+    box-shadow: inset 0 -2px 0 #e5484d;
+  }
+
+  .mail-row:focus-within {
+    background: rgb(47 125 245 / 0.045);
+  }
+
+  .mail-body {
+    display: block;
+    width: 100%;
+    min-height: 168px;
+    resize: vertical;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--color-ink);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .mail-error {
+    margin-top: 4px;
+    color: #b42318;
+    font-size: 13px;
+  }
+
+  .topic-chip {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 12px;
+    border: 1px solid rgb(0 0 0 / 0.16);
+    border-radius: 999px;
+    background: linear-gradient(180deg, #fff, #f1f1f1);
+    color: var(--color-ink-2);
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .topic-chip:hover {
+    color: var(--color-ink);
+  }
+
+  .topic-chip:has(input:checked) {
+    border-color: #2c6dd2;
+    background: linear-gradient(180deg, #b4d9ff 0%, #74b4ff 45%, #3f8ff6 55%, #80c0ff 100%);
+    color: var(--color-aqua-ink);
+    font-weight: 600;
+  }
+
+  .topic-chip:has(input:focus-visible) {
+    outline: 2.5px solid var(--color-aqua);
+    outline-offset: 2px;
+  }
+
+  .gel[disabled] {
+    cursor: progress;
+    opacity: 0.75;
+    transform: none;
+  }
+
+  @media (max-width: 520px) {
+    .mail-row {
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mail-label {
+      width: auto;
+      padding-top: 0;
+      text-align: left;
+      font-size: 12.5px;
+    }
+  }
+}
