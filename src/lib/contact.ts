@@ -1,5 +1,3 @@
-import { contact } from '../data/portfolio'
-
 export const TOPICS = ['research internship', 'collaboration', 'project or job', 'something else'] as const
 export type Topic = (typeof TOPICS)[number]
 
@@ -13,16 +11,16 @@ export type Enquiry = {
   _gotcha: string
 }
 
-export type SendResult = { ok: true; via: 'endpoint' | 'mail-app' } | { ok: false; error: string }
+export type SendResult = { ok: true } | { ok: false; error: string }
 
 /**
- * Where enquiries go. Set VITE_CONTACT_ENDPOINT (for example a Formspree form URL)
- * in `.env.local` or in the Vercel project settings. Without it, the form opens the
- * visitor's mail app with the message filled in, so it still works.
+ * Formspree form that receives enquiries. VITE_CONTACT_ENDPOINT (Vercel project
+ * settings or `.env.local`) overrides it. Formspree endpoints are public by design.
  */
+const DEFAULT_ENDPOINT = 'https://formspree.io/f/xrpqwrpj'
 const ENDPOINT = (() => {
-  const raw = import.meta.env.VITE_CONTACT_ENDPOINT?.trim() ?? ''
-  return raw.startsWith('https://') ? raw : ''
+  const raw = import.meta.env.VITE_CONTACT_ENDPOINT?.trim() || DEFAULT_ENDPOINT
+  return raw.startsWith('https://') ? raw : DEFAULT_ENDPOINT
 })()
 
 export const NAME_MAX = 100
@@ -51,28 +49,21 @@ function subjectFor(data: Enquiry) {
   return `[portfolio] ${data.topic} · ${clean(data.name)}`
 }
 
-function openMailApp(data: Enquiry) {
-  const body = [
-    data.message.trim(),
-    '',
-    '—',
-    `${data.name.trim()}${data.organisation.trim() ? `, ${data.organisation.trim()}` : ''}`,
-    data.email.trim(),
-  ].join('\n')
-  let href = `mailto:${contact.email}?subject=${encodeURIComponent(subjectFor(data))}&body=${encodeURIComponent(body)}`
-  if (href.length > 1900) {
-    const short = `${data.message.trim().slice(0, 600)}…\n\n(message shortened: please paste the rest)\n\n— ${clean(data.name)}\n${clean(data.email)}`
-    href = `mailto:${contact.email}?subject=${encodeURIComponent(subjectFor(data))}&body=${encodeURIComponent(short)}`
+/** Formspree answers errors as { errors: [{ message }] }; fall back to the status code. */
+async function describeFailure(response: Response): Promise<string> {
+  if (response.status === 429) return 'Too many messages right now, please try again in a minute.'
+  try {
+    const body: unknown = await response.json()
+    const message = (body as { errors?: { message?: unknown }[] })?.errors?.[0]?.message
+    if (typeof message === 'string' && message.length < 200) return `${message}.`
+  } catch {
+    // not JSON, use the status below
   }
-  window.location.href = href
+  return `The form service answered ${response.status}.`
 }
 
 export async function sendEnquiry(data: Enquiry): Promise<SendResult> {
-  if (data._gotcha) return { ok: true, via: 'endpoint' }
-  if (!ENDPOINT) {
-    openMailApp(data)
-    return { ok: true, via: 'mail-app' }
-  }
+  if (data._gotcha) return { ok: true }
   const controller = new AbortController()
   const timer = window.setTimeout(() => controller.abort(), 15_000)
   try {
@@ -92,8 +83,8 @@ export async function sendEnquiry(data: Enquiry): Promise<SendResult> {
       mode: 'cors',
       signal: controller.signal,
     })
-    if (!response.ok) return { ok: false, error: `The server answered ${response.status}.` }
-    return { ok: true, via: 'endpoint' }
+    if (!response.ok) return { ok: false, error: await describeFailure(response) }
+    return { ok: true }
   } catch (error) {
     const aborted = error instanceof DOMException && error.name === 'AbortError'
     return { ok: false, error: aborted ? 'The request timed out.' : 'The network request failed.' }

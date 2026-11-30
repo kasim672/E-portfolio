@@ -55,7 +55,7 @@ The form posts to an endpoint you configure.
 
 On Vercel, add the same variable under Project Settings > Environment Variables, then redeploy. Vite reads it at build time.
 
-If the variable is not set, the form opens the visitor's mail app with the message filled in (a `mailto:` link). See `src/lib/contact.ts`.
+If the variable is not set, the form posts to the default Formspree form (`https://formspree.io/f/xrpqwrpj`). See `src/lib/contact.ts`.
 
 ## Data provenance
 

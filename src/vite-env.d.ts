@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  /** Contact form endpoint, for example a Formspree URL. Empty means open the mail app. */
+  /** Overrides the Formspree endpoint the contact form posts to. */
   readonly VITE_CONTACT_ENDPOINT?: string
 }
 

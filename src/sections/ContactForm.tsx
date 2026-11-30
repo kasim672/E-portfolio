@@ -6,7 +6,7 @@ import { contact } from '../data/portfolio'
 import { EMAIL_MAX, MESSAGE_MAX, NAME_MAX, ORG_MAX, sendEnquiry, TOPICS, validate, type Enquiry } from '../lib/contact'
 
 const EMPTY: Enquiry = { name: '', email: '', organisation: '', topic: 'research internship', message: '', _gotcha: '' }
-type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent'; via: 'endpoint' | 'mail-app' } | { kind: 'error'; error: string }
+type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent'; to: string } | { kind: 'error'; error: string }
 
 function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: React.ReactNode }) {
   return (
@@ -53,11 +53,9 @@ export function ContactForm() {
     setStatus({ kind: 'sending' })
     const result = await sendEnquiry(data)
     if (result.ok) {
-      setStatus({ kind: 'sent', via: result.via })
-      if (result.via === 'endpoint') {
-        setData(EMPTY)
-        setTouched({})
-      }
+      setStatus({ kind: 'sent', to: data.email.trim() })
+      setData(EMPTY)
+      setTouched({})
     } else {
       setStatus({ kind: 'error', error: result.error })
     }
@@ -219,9 +217,7 @@ export function ContactForm() {
                   className="flex items-center gap-2 text-[14px] font-[600] text-ssl"
                 >
                   <Check size={16} strokeWidth={2.6} aria-hidden />
-                  {status.via === 'endpoint'
-                    ? 'sent. thank you, i will reply to the address you gave.'
-                    : 'your mail app should open with the message ready to send.'}
+                  sent. thank you, i will reply to {status.to}.
                 </motion.p>
               ) : status.kind === 'error' ? (
                 <motion.p key="error" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-[14px] text-[#b42318]">
