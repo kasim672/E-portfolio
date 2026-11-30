@@ -3,7 +3,7 @@
     position: relative;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 1024px) {
     .desk {
       min-height: max(720px, calc(100svh - 44px));
       max-height: 980px;
@@ -91,7 +91,7 @@
 
   .icon:focus-visible .icon-label,
   .icon[data-selected='true'] .icon-label {
-    background: var(--color-aqua);
+    background: #1c5fd0;
     color: #fff;
   }
 
@@ -220,6 +220,7 @@
 
   .desk-strip > * {
     flex: none;
+    max-width: calc(100vw - 40px);
     scroll-snap-align: center;
   }
 }

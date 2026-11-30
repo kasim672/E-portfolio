@@ -3,6 +3,8 @@
 @import './styles/desk.css';
 @import './styles/sections.css';
 @import './styles/mail.css';
+@import './styles/dock.css';
+@import './styles/notification.css';
 
 @theme {
   --font-sans: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;

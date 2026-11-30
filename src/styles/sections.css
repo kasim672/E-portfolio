@@ -56,7 +56,7 @@
   .app-menu a:hover,
   .app-menu a:focus-visible {
     outline: none;
-    background: var(--color-aqua);
+    background: #1c5fd0;
     color: #fff;
   }
 
@@ -84,10 +84,16 @@
     .map-grid {
       grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
     }
+
+    .map-panel {
+      border-top: 0;
+      border-left: 1px solid rgb(0 0 0 / 0.08);
+    }
   }
 
   .map-stage {
     position: relative;
+    align-self: start;
     aspect-ratio: 1212 / 1211;
     background: #c9a27a;
   }
@@ -126,7 +132,7 @@
     flex-direction: column;
     gap: 18px;
     padding: 24px 26px 26px;
-    border-left: 1px solid rgb(0 0 0 / 0.08);
+    border-top: 1px solid rgb(0 0 0 / 0.08);
     background: linear-gradient(180deg, #fbfbfa, #f4f4f2);
   }
 

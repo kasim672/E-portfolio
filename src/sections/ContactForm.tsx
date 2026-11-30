@@ -3,9 +3,9 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Check, LoaderCircle, Mail, Send } from 'lucide-react'
 import { Window } from '../components/Window'
 import { contact } from '../data/portfolio'
-import { MESSAGE_MAX, sendEnquiry, TOPICS, validate, type Enquiry } from '../lib/contact'
+import { EMAIL_MAX, MESSAGE_MAX, NAME_MAX, ORG_MAX, sendEnquiry, TOPICS, validate, type Enquiry } from '../lib/contact'
 
-const EMPTY: Enquiry = { name: '', email: '', organisation: '', topic: 'research internship', message: '', website: '' }
+const EMPTY: Enquiry = { name: '', email: '', organisation: '', topic: 'research internship', message: '', _gotcha: '' }
 type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent'; via: 'endpoint' | 'mail-app' } | { kind: 'error'; error: string }
 
 function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: React.ReactNode }) {
@@ -17,7 +17,7 @@ function Field({ id, label, error, children }: { id: string; label: string; erro
       <div className="min-w-0 flex-1">
         {children}
         {error ? (
-          <p id={`${id}-error`} className="mail-error" role="alert">
+          <p id={`${id}-error`} className="mail-error">
             {error}
           </p>
         ) : null}
@@ -33,14 +33,23 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>({ kind: 'idle' })
   const errors = validate(data)
   const show = (key: keyof Enquiry) => (touched[key] ? errors[key] : undefined)
-  const set = <K extends keyof Enquiry>(key: K, value: Enquiry[K]) => setData((d) => ({ ...d, [key]: value }))
+  const set = <K extends keyof Enquiry>(key: K, value: Enquiry[K]) => {
+    setData((d) => ({ ...d, [key]: value }))
+    setStatus((s) => (s.kind === 'sent' || s.kind === 'error' ? { kind: 'idle' } : s))
+  }
   const blur = (key: keyof Enquiry) => () => setTouched((t) => ({ ...t, [key]: true }))
   const ids = { name: `${uid}-name`, email: `${uid}-email`, org: `${uid}-org`, message: `${uid}-message` }
 
   const onSubmit = async (event: FormEvent) => {
     event.preventDefault()
     setTouched({ name: true, email: true, organisation: true, message: true })
-    if (Object.keys(errors).length || status.kind === 'sending') return
+    const firstInvalid = (['name', 'email', 'organisation', 'message'] as const).find((k) => errors[k])
+    if (firstInvalid) {
+      const target = { name: ids.name, email: ids.email, organisation: ids.org, message: ids.message }[firstInvalid]
+      document.getElementById(target)?.focus()
+      return
+    }
+    if (status.kind === 'sending') return
     setStatus({ kind: 'sending' })
     const result = await sendEnquiry(data)
     if (result.ok) {
@@ -64,11 +73,11 @@ export function ContactForm() {
         titleIcon={<Mail size={13} strokeWidth={2.2} aria-hidden className="text-ink-3" />}
         label="contact form"
       >
-        <form noValidate onSubmit={onSubmit} aria-describedby={`${uid}-hint`}>
+        <form noValidate onSubmit={onSubmit}>
           <div className="mail-toolbar">
             <button type="submit" className="gel gel-blue gel-sm" disabled={sending}>
               {sending ? (
-                <LoaderCircle size={14} strokeWidth={2.4} aria-hidden className="animate-spin" />
+                <LoaderCircle size={14} strokeWidth={2.4} aria-hidden className="animate-spin motion-reduce:animate-none" />
               ) : (
                 <Send size={14} strokeWidth={2.4} aria-hidden />
               )}
@@ -91,6 +100,7 @@ export function ContactForm() {
               id={ids.name}
               className="mail-input"
               autoComplete="name"
+              maxLength={NAME_MAX}
               placeholder="your name"
               value={data.name}
               onChange={(e) => set('name', e.target.value)}
@@ -108,6 +118,7 @@ export function ContactForm() {
               className="mail-input"
               autoComplete="email"
               inputMode="email"
+              maxLength={EMAIL_MAX}
               placeholder="you@university.edu"
               value={data.email}
               onChange={(e) => set('email', e.target.value)}
@@ -123,11 +134,13 @@ export function ContactForm() {
               id={ids.org}
               className="mail-input"
               autoComplete="organization"
+              maxLength={ORG_MAX}
               placeholder="optional"
               value={data.organisation}
               onChange={(e) => set('organisation', e.target.value)}
               onBlur={blur('organisation')}
               aria-invalid={!!show('organisation')}
+              aria-describedby={show('organisation') ? `${ids.org}-error` : undefined}
             />
           </Field>
 
@@ -173,7 +186,7 @@ export function ContactForm() {
             <div className="flex items-start justify-between gap-4 pb-2">
               <div>
                 {show('message') ? (
-                  <p id={`${ids.message}-error`} className="mail-error" role="alert">
+                  <p id={`${ids.message}-error`} className="mail-error">
                     {show('message')}
                   </p>
                 ) : null}
@@ -184,16 +197,16 @@ export function ContactForm() {
             </div>
           </div>
 
-          <input
-            type="text"
-            name="website"
-            tabIndex={-1}
-            autoComplete="off"
-            value={data.website}
-            onChange={(e) => set('website', e.target.value)}
-            className="absolute -left-[9999px] size-px opacity-0"
-            aria-hidden
-          />
+          <div inert aria-hidden className="absolute -left-[9999px] size-px overflow-hidden opacity-0">
+            <input
+              type="text"
+              name="_gotcha"
+              tabIndex={-1}
+              autoComplete="off"
+              value={data._gotcha}
+              onChange={(e) => set('_gotcha', e.target.value)}
+            />
+          </div>
 
           <div className="min-h-[52px] border-t border-line px-5 py-3.5" aria-live="polite">
             <AnimatePresence mode="wait">

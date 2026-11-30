@@ -84,7 +84,7 @@ export function AgentTrace({ active }: { active: boolean }) {
   const [run, setRun] = useState(0)
   return (
     <Window
-      title="farm-qa — qwen2.5:3b"
+      title="farm-qa — what the tools return"
       tint="sky"
       tools={
         <button
@@ -99,7 +99,7 @@ export function AgentTrace({ active }: { active: boolean }) {
     >
       <Trace key={run} active={active} />
       <p className="border-t border-line px-5 py-3 text-[12px] text-ink-3">
-        Tool calls and values replayed from the repo's verified outputs (docs/ndvi_verified.json). The reply wording is
+        Not a recorded model run. Tool values come from docs/ndvi_verified.json; the call sequence and the reply are
         illustrative.
       </p>
     </Window>

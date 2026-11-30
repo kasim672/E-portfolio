@@ -114,7 +114,20 @@
   }
 
   button.light {
+    position: relative;
     cursor: pointer;
+  }
+
+  button.light::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+  }
+
+  @media (max-width: 560px) {
+    .win-bar:has(.win-tools .seg) .win-title {
+      display: none;
+    }
   }
 
   .win-dark {

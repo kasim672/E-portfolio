@@ -47,8 +47,9 @@ export function Research() {
         body={
           <>
             On EuroSAT, a ResNet-50 pretrained self-supervised on Sentinel-2 (SSL4EO) reaches 94.0% test accuracy from
-            163 labelled images. The ImageNet version of the same network needs all 16,200 labels to get there. 168
-            linear-probe runs over 3 seeds, on random and longitude-based spatial splits. Fine-tuning is next.
+            163 labelled images. The 13-band ImageNet ResNet-50 needs all 16,200 to match it, and the best ImageNet
+            model needs about 1,359, roughly 8 times more. 168 linear-probe runs over 3 seeds, on random and
+            longitude-based spatial splits. Fine-tuning is next.
           </>
         }
         demo={(active) => <LabelEfficiency active={active} />}
@@ -59,7 +60,7 @@ export function Research() {
         title="a trend, or a threshold?"
         body={
           <>
-            With default settings my detector counts 162 fields in 2019 and 144 in 2025, a drop of 18. Moving two
+            With default settings my detector proposes 162 candidate fields in 2019 and 144 in 2025, a drop of 18. Moving two
             thresholds changes a single year's count by up to 124. So from one scene a year, the honest answer is that
             we can't tell yet, and the pipeline now reports the spread instead of one number.
           </>
@@ -72,11 +73,11 @@ export function Research() {
         title="agents that show their work"
         body={
           <>
-            A local 3B model answers questions about farm imagery only through six deterministic geospatial tools, and
-            a verifier rejects any number the tools did not produce. After I fixed the prompt and added a location
-            guard, qwen2.5:3b picked the right tools in 7 of 20 benchmark questions, up from 5, and used the right farm
-            coordinates in all 5 of its data calls. It still invented an NDVI threshold the verifier cannot catch, and
-            the write-up says so.
+            A local 3B model answers questions about farm imagery through six deterministic geospatial tools, and a
+            verifier flags any number that does not appear in tool output and asks for one rewrite. After I fixed the
+            prompt and added a location guard, qwen2.5:3b picked the right tools in 7 of 20 benchmark questions, up
+            from 5, and used the right farm coordinates in all 5 of its data calls. It still invented an NDVI threshold,
+            which a value-only check cannot catch. One seed, one run each, and the write-up says all of this.
           </>
         }
         demo={(active) => <AgentTrace active={active} />}

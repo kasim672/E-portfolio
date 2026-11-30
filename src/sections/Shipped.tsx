@@ -47,7 +47,7 @@ function ShipCard({ project }: { project: ShippedProject }) {
               ) : null}
             </div>
           ) : (
-            <p className="mt-5 text-[13px] text-ink-3">research code, not public yet</p>
+            <p className="mt-5 text-[13px] text-ink-3">code not public yet</p>
           )}
         </div>
       </Window>

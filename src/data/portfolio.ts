@@ -31,7 +31,7 @@ export const about = {
     'i like problems where labels are scarce and the world is messy: satellite images, medical scans, fish on a market tray.',
   ],
   craft: {
-    lead: 'most of my time goes into the parts that decide whether a result is real: splits that do not leak, baselines that are fair, and ',
+    lead: 'most of my time goes into the parts that decide whether a result is real: splits i check for leakage, baselines that are fair, and ',
     highlight: 'numbers i can trace back to a file.',
   },
   closing: "right now i'm looking for a research internship with people who do this better than i do.",
@@ -47,10 +47,10 @@ export type LabStudy = {
 export const lab: readonly LabStudy[] = [
   {
     name: 'medical imaging foundation models',
-    question: 'With 1 to 10% of the labels, do RETFound, BiomedCLIP and DINOv2 beat ImageNet transfer on retinal grading and skin lesions?',
+    question: 'With 1 to 10% of the labels, do RETFound, BiomedCLIP and DINOv2 beat ImageNet transfer on retinal grading and skin lesions? (RETFound weights not obtained yet.)',
     hypotheses: [
       'A linear probe on DINOv2 ViT-S/14 beats a size-matched ImageNet ViT-S/16 at 1, 5 and 10% labels.',
-      'Label-fair synthetic images from a class-conditional DDPM raise macro-F1 for minority classes by at least 0.02.',
+      'At 10% labels, label-fair synthetic images raise macro-F1 over a class-balanced-sampling control by at least 0.02 on at least one dataset.',
       'Saliency maps are tested for faithfulness with deletion and insertion curves, not for clinical meaning.',
     ],
     built: 'six encoders, linear probe and fine-tuning loops, a 19.4M-parameter DDPM, Grad-CAM and attention rollout',
@@ -61,13 +61,13 @@ export const lab: readonly LabStudy[] = [
     hypotheses: [
       'Spatial cross-validation error exceeds random cross-validation error for every model.',
       'Tree models beat the linear baseline by at least 0.05 ln-units.',
-      'Conformal intervals and an area of applicability say where the Red Sea map can be trusted.',
+      'Block-calibrated conformal intervals cover within 5 points of nominal, and part of the Red Sea grid falls outside the area of applicability.',
     ],
-    built: 'Reef Life Survey pipeline, five models, block bootstrap and split-conformal intervals, a Faster R-CNN fish detector, 107 tests',
+    built: 'Reef Life Survey pipeline, five models, block bootstrap and split-conformal intervals, a Faster R-CNN detector baseline (code only), 121 tests on synthetic data',
   },
   {
     name: 'fish catch species and length',
-    question: 'How much do lighting, viewpoint, occlusion and blur break species identification and length estimation from catch photos?',
+    question: 'How much do lighting, viewpoint, occlusion and blur break species identification on catch photos, and length estimation on synthetic renders?',
     hypotheses: [
       'At 1 and 5 images per species, BioCLIP features beat DINOv2 ViT-S/14.',
       'The BioCLIP advantage shrinks as the number of images per species grows to 25.',
@@ -91,7 +91,7 @@ export const shipped: readonly ShippedProject[] = [
   {
     name: 'MedReach',
     file: 'medreach',
-    blurb: 'An emergency hospital portal: find nearby hospitals, check emergency availability and browse services, fast on any phone.',
+    blurb: 'A Mumbai emergency portal: find hospitals, blood banks and ambulance listings and send requests. Listed information, not live bed availability.',
     stack: ['javascript', 'web'],
     tint: 'coral',
     repo: 'https://github.com/kasim672/medreach',
@@ -108,7 +108,7 @@ export const shipped: readonly ShippedProject[] = [
   {
     name: 'LanFlux',
     file: 'lanflux',
-    blurb: 'Browser-to-browser file sharing over WebRTC with SHA-256 verification and live IsolationForest network monitoring.',
+    blurb: 'Browser-to-browser file sharing over WebRTC with SHA-256 verification and experimental IsolationForest anomaly monitoring.',
     stack: ['webrtc', 'fastapi', 'scikit-learn'],
     tint: 'reef',
     repo: 'https://github.com/kasim672/LanFlux',
@@ -123,7 +123,7 @@ export const shipped: readonly ShippedProject[] = [
   {
     name: 'PashuNet-AI',
     file: 'pashunet-ai',
-    blurb: 'Breed recognition and decision support for Indian cattle and buffaloes: multi-image, two-stage classification with confidence checks.',
+    blurb: 'Buffalo breed recognition (17 breeds) with a cattle-or-buffalo first stage, multi-image input and confidence checks.',
     stack: ['python', 'deep learning'],
     tint: 'ndvi',
     repo: 'https://github.com/kasim672/PashuNet-AI',
@@ -131,7 +131,7 @@ export const shipped: readonly ShippedProject[] = [
   {
     name: 'PromisePulse',
     file: 'promise-pulse',
-    blurb: 'E-commerce intelligence and delivery-risk analytics in one dashboard.',
+    blurb: 'A dashboard over the historical Olist e-commerce data (2016 to 2018): warehouse, analytics and an offline late-delivery model with modest held-out skill (ROC AUC about 0.70).',
     stack: ['javascript', 'analytics'],
     tint: 'sand',
     repo: 'https://github.com/kasim672/PromisePulse',
@@ -151,7 +151,6 @@ export const shipped: readonly ShippedProject[] = [
     blurb: 'A FOSSEE screening project: a Blender add-on that builds and edits 3D meshes from YAML, on top of a hand-written binary tree.',
     stack: ['python', 'blender api', 'yaml'],
     tint: 'mint',
-    repo: 'https://github.com/kasim672/fossee-OpenFOAM-GUI',
   },
 ]
 

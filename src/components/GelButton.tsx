@@ -23,7 +23,7 @@ export function GelButton({
     <a
       href={href}
       className={`gel gel-${tone} ${size === 'sm' ? 'gel-sm' : ''} ${className}`}
-      {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
     >
       {icon}
       {children}

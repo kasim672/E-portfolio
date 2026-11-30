@@ -1,7 +1,8 @@
 import { GelButton } from '../components/GelButton'
 import { GitHubIcon, LinkedInIcon } from '../components/icons/SocialIcons'
+import { Shell } from '../components/Shell'
 import { Window } from '../components/Window'
-import { contact, person, requirements, system } from '../data/portfolio'
+import { contact, person, system } from '../data/portfolio'
 
 function AboutThisKasim() {
   return (
@@ -40,39 +41,13 @@ function AboutThisKasim() {
   )
 }
 
-function Requirements() {
-  return (
-    <Window title="requirements.txt — zsh" variant="dark" className="h-full">
-      <div className="term text-[12.5px]">
-        <div>
-          <span className="prompt">$ </span>cat ~/kasim/requirements.txt
-        </div>
-        {requirements.map((group) => (
-          <div key={group.group} className="mt-3">
-            <div className="dim"># {group.group}</div>
-            <div className="flex flex-wrap gap-x-4">
-              {group.items.map((item) => (
-                <span key={item}>{item}</span>
-              ))}
-            </div>
-          </div>
-        ))}
-        <div className="mt-3">
-          <span className="prompt">$ </span>
-          <span className="caret" />
-        </div>
-      </div>
-    </Window>
-  )
-}
-
 export function System() {
   return (
     <section id="system" className="mx-auto max-w-[1180px] px-5 pt-28">
       <h2 className="h2">about this kasim</h2>
       <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <AboutThisKasim />
-        <Requirements />
+        <Shell />
       </div>
     </section>
   )

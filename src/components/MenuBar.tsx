@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { BatteryMedium, ChevronDown, Wifi } from 'lucide-react'
+import { BatteryMedium, ChevronDown, Search, Wifi } from 'lucide-react'
 import { contact, nav, person } from '../data/portfolio'
 import { useClock } from '../lib/useClock'
 
@@ -42,7 +42,7 @@ function AppMenu() {
               {item.label}
             </a>
           ))}
-          <a href={contact.github} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
+          <a href={contact.github} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
             github
           </a>
         </nav>
@@ -72,6 +72,14 @@ export function MenuBar() {
       </a>
 
       <div className="ml-auto flex items-center gap-4 text-[#565656]">
+        <button
+          type="button"
+          className="grid size-8 place-items-center rounded-md hover:bg-black/5"
+          aria-label="search (ctrl or cmd + k)"
+          onClick={() => window.dispatchEvent(new Event('spotlight:open'))}
+        >
+          <Search size={16} strokeWidth={2.3} aria-hidden />
+        </button>
         <Wifi size={15} strokeWidth={2.2} aria-hidden className="hidden sm:block" />
         <BatteryMedium size={19} strokeWidth={1.8} aria-hidden className="hidden sm:block" />
         <span className="tabular hidden sm:inline" aria-label={`time in ${person.city}`}>

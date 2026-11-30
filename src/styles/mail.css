@@ -46,7 +46,17 @@
 
   .mail-input::placeholder,
   .mail-body::placeholder {
-    color: #9a9a9a;
+    color: #6b6b6b;
+  }
+
+  .mail-input:focus-visible,
+  .mail-body:focus-visible {
+    border-radius: 4px;
+    box-shadow: 0 0 0 2px var(--color-aqua);
+  }
+
+  .mail-to {
+    overflow-wrap: anywhere;
   }
 
   .mail-input[aria-invalid='true'] {

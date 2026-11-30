@@ -9,8 +9,8 @@ export type Enquiry = {
   organisation: string
   topic: Topic
   message: string
-  /** Honeypot: real people never fill this in. */
-  website: string
+  /** Honeypot, also Formspree's server-side name: real people never fill this in. */
+  _gotcha: string
 }
 
 export type SendResult = { ok: true; via: 'endpoint' | 'mail-app' } | { ok: false; error: string }
@@ -20,7 +20,16 @@ export type SendResult = { ok: true; via: 'endpoint' | 'mail-app' } | { ok: fals
  * in `.env.local` or in the Vercel project settings. Without it, the form opens the
  * visitor's mail app with the message filled in, so it still works.
  */
-const ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined)?.trim() || ''
+const ENDPOINT = (() => {
+  const raw = import.meta.env.VITE_CONTACT_ENDPOINT?.trim() ?? ''
+  return raw.startsWith('https://') ? raw : ''
+})()
+
+export const NAME_MAX = 100
+export const EMAIL_MAX = 254
+export const ORG_MAX = 120
+// eslint-disable-next-line no-control-regex
+const clean = (s: string) => s.replace(/[\u0000-\u001f\u007f\u2028\u2029]/g, ' ').trim()
 
 export const MESSAGE_MIN = 20
 export const MESSAGE_MAX = 2000
@@ -28,8 +37,10 @@ export const MESSAGE_MAX = 2000
 export function validate(data: Enquiry): Partial<Record<keyof Enquiry, string>> {
   const errors: Partial<Record<keyof Enquiry, string>> = {}
   if (data.name.trim().length < 2) errors.name = 'Please add your name.'
+  if (data.name.length > NAME_MAX) errors.name = `Keep your name under ${NAME_MAX} characters.`
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email.trim())) errors.email = 'That email address does not look right.'
-  if (data.organisation.length > 120) errors.organisation = 'Keep this under 120 characters.'
+  if (data.email.length > EMAIL_MAX) errors.email = 'That email address is too long.'
+  if (data.organisation.trim().length > ORG_MAX) errors.organisation = `Keep this under ${ORG_MAX} characters.`
   const length = data.message.trim().length
   if (length < MESSAGE_MIN) errors.message = `A few more words, please (at least ${MESSAGE_MIN} characters).`
   if (length > MESSAGE_MAX) errors.message = `Please keep it under ${MESSAGE_MAX} characters.`
@@ -37,7 +48,7 @@ export function validate(data: Enquiry): Partial<Record<keyof Enquiry, string>> 
 }
 
 function subjectFor(data: Enquiry) {
-  return `[portfolio] ${data.topic} · ${data.name.trim()}`
+  return `[portfolio] ${data.topic} · ${clean(data.name)}`
 }
 
 function openMailApp(data: Enquiry) {
@@ -48,12 +59,16 @@ function openMailApp(data: Enquiry) {
     `${data.name.trim()}${data.organisation.trim() ? `, ${data.organisation.trim()}` : ''}`,
     data.email.trim(),
   ].join('\n')
-  const href = `mailto:${contact.email}?subject=${encodeURIComponent(subjectFor(data))}&body=${encodeURIComponent(body)}`
+  let href = `mailto:${contact.email}?subject=${encodeURIComponent(subjectFor(data))}&body=${encodeURIComponent(body)}`
+  if (href.length > 1900) {
+    const short = `${data.message.trim().slice(0, 600)}…\n\n(message shortened: please paste the rest)\n\n— ${clean(data.name)}\n${clean(data.email)}`
+    href = `mailto:${contact.email}?subject=${encodeURIComponent(subjectFor(data))}&body=${encodeURIComponent(short)}`
+  }
   window.location.href = href
 }
 
 export async function sendEnquiry(data: Enquiry): Promise<SendResult> {
-  if (data.website) return { ok: true, via: 'endpoint' }
+  if (data._gotcha) return { ok: true, via: 'endpoint' }
   if (!ENDPOINT) {
     openMailApp(data)
     return { ok: true, via: 'mail-app' }
@@ -65,13 +80,16 @@ export async function sendEnquiry(data: Enquiry): Promise<SendResult> {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
-        name: data.name.trim(),
-        email: data.email.trim(),
-        organisation: data.organisation.trim(),
+        name: clean(data.name),
+        email: clean(data.email),
+        organisation: clean(data.organisation),
         topic: data.topic,
         message: data.message.trim(),
         _subject: subjectFor(data),
+        _gotcha: '',
       }),
+      credentials: 'omit',
+      mode: 'cors',
       signal: controller.signal,
     })
     if (!response.ok) return { ok: false, error: `The server answered ${response.status}.` }

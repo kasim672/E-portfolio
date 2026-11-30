@@ -15,7 +15,7 @@ const PROBE: readonly TermLine[] = [
   { kind: 'dim', text: '163 labelled patches, 13 bands' },
   { kind: 'hot', text: 'test accuracy 0.940' },
   { kind: 'cmd', text: 'probe r50_imagenet_13 --labels 100%' },
-  { kind: 'dim', text: '16,200 labelled patches, 13 bands' },
+  { kind: 'dim', text: '16,200 labelled patches, 13 bands (imagenet)' },
   { kind: 'hot', text: 'test accuracy 0.940' },
 ]
 
@@ -56,9 +56,18 @@ function DeskItem({ id, spot, rotate = 0, delay, z, onRaise, bounds, className =
         moved.current = true
         setDragging(true)
       }}
-      onDragEnd={() => setDragging(false)}
+      onDragEnd={() => {
+        setDragging(false)
+        window.setTimeout(() => {
+          moved.current = false
+        }, 0)
+      }}
+      onKeyDownCapture={() => {
+        moved.current = false
+      }}
       onClickCapture={(event) => {
         if (moved.current) {
+          moved.current = false
           event.preventDefault()
           event.stopPropagation()
         }
@@ -164,13 +173,13 @@ export function Desk() {
   const [closed, setClosed] = useState<string[]>([])
   const raise = (id: string) => setOrder((o) => (o[o.length - 1] === id ? o : [...o.filter((x) => x !== id), id]))
   const z = (id: string) => (order.includes(id) ? 11 + order.indexOf(id) : 10)
-  const close = (id: string) => () => setClosed((c) => [...c, id])
+  const close = (id: string) => () => setClosed((c) => (c.includes(id) ? c : [...c, id]))
   const open = (id: string) => !closed.includes(id)
   const item = (id: string, delay: number, spot: Spot, rotate?: number) => ({ id, delay, spot, rotate, z: z(id), onRaise: raise, bounds })
 
   return (
-    <section id="top" ref={bounds} className="desk flex flex-col pt-12 md:justify-center md:pt-0" aria-label="introduction">
-      <div className="hidden md:block">
+    <section id="top" ref={bounds} className="desk flex flex-col pt-12 lg:justify-center lg:pt-0" aria-label="introduction">
+      <div className="hidden lg:block">
         <AnimatePresence>
           {open('sat') ? (
             <DeskItem key="sat" {...item('sat', 0.15, { left: '3.5%', top: '6%' }, -1.5)}>
@@ -178,7 +187,7 @@ export function Desk() {
             </DeskItem>
           ) : null}
           {open('term') ? (
-            <DeskItem key="term" {...item('term', 0.28, { left: '27%', top: '4.5%' })} className="max-lg:left-[33%]!">
+            <DeskItem key="term" {...item('term', 0.28, { left: '27%', top: '4.5%' })}>
               <TerminalWindow onClose={close('term')} />
             </DeskItem>
           ) : null}
@@ -206,7 +215,7 @@ export function Desk() {
         <DeskItem {...item('ask', 0.66, { left: '4.5%', top: '51%' })} className="hidden xl:block">
           <div className="flex w-[15rem] flex-col gap-2.5">
             <Bubble size="sm" className="self-end">ndvi of farm 001 on 15 may?</Bubble>
-            <Bubble size="sm" side="recv">0.411, from the 17 may scene. every number checked against tool output.</Bubble>
+            <Bubble size="sm" side="recv">0.411, from the 17 may scene. numbers checked against tool output.</Bubble>
           </div>
         </DeskItem>
 
@@ -251,7 +260,7 @@ export function Desk() {
 
       <Intro />
 
-      <div className="mt-10 md:hidden">
+      <div className="mt-10 lg:hidden">
         <div className="desk-strip">
           <SatelliteWindow />
           <div className="pt-1">

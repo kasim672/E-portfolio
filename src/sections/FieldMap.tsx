@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'framer-motion'
 import { Window } from '../components/Window'
 
-type Field = { id: string; ha: number; d: string; c: [number, number] }
+type Field = { id: number; ha: number; d: string; c: [number, number] }
 type YearData = { scene: string; count: number; areaHa: number; fields: Field[] }
 type FieldsFile = { width: number; height: number; years: Record<Year, YearData> }
 
@@ -30,13 +30,14 @@ function YearSwitch({ year, onChange }: { year: Year; onChange: (y: Year) => voi
   )
 }
 
-function Panel({ data, year, onYear, hot, outlines, onOutlines }: {
+function Panel({ data, year, onYear, hot, outlines, onOutlines, failed }: {
   data: YearData | null
   year: Year
   onYear: (y: Year) => void
   hot: Field | null
   outlines: boolean
   onOutlines: (v: boolean) => void
+  failed: boolean
 }) {
   return (
     <div className="map-panel">
@@ -52,11 +53,11 @@ function Panel({ data, year, onYear, hot, outlines, onOutlines }: {
       </div>
 
       <p className="min-h-[1.5em] font-mono text-[12.5px] text-ink-2" aria-live="polite">
-        {hot ? `field #${hot.id} · ${hot.ha} ha` : data ? `scene ${niceDate(data.scene)} · hover a field` : 'loading…'}
+        {hot ? `field #${hot.id} · ${hot.ha} ha` : data ? `scene ${niceDate(data.scene)} · hover a field` : failed ? 'could not load the outlines, reload to retry' : 'loading…'}
       </p>
 
       <div>
-        <p className="mb-2 text-[12.5px] text-ink-3">same detector, one scene a year</p>
+        <p className="mb-2 text-[12.5px] text-ink-3">one scene a year, so these bars are not a trend</p>
         <div className="flex flex-col gap-1">
           {YEARS.map((y) => (
             <button
@@ -115,13 +116,18 @@ export function FieldMap() {
   const [seen, setSeen] = useState<Year[]>(['2023'])
   const [hot, setHot] = useState<Field | null>(null)
   const [outlines, setOutlines] = useState(true)
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
     if (!near || file) return
     let alive = true
-    void import('../data/aljawf-fields.json').then((module) => {
-      if (alive) setFile(module.default as unknown as FieldsFile)
-    })
+    import('../data/aljawf-fields.json')
+      .then((module) => {
+        if (alive) setFile(module.default as unknown as FieldsFile)
+      })
+      .catch(() => {
+        if (alive) setFailed(true)
+      })
     return () => {
       alive = false
     }
@@ -140,8 +146,8 @@ export function FieldMap() {
       <div className="mb-8 max-w-[52rem]">
         <h2 className="h2">ten by ten kilometres of desert farms, from orbit</h2>
         <p className="lede mt-4 max-w-[46rem]">
-          Centre-pivot fields in Al-Jawf, Saudi Arabia, run on groundwater. I built a Sentinel-2 pipeline that finds
-          them, then tested how far you can trust the count from 2019 to 2025.
+          Centre-pivot fields in Al-Jawf, Saudi Arabia, run on groundwater. I built a Sentinel-2 pipeline that proposes
+          candidate fields, then tested how far you can trust the count from 2019 to 2025.
         </p>
       </div>
 
@@ -180,7 +186,10 @@ export function FieldMap() {
               </svg>
             ) : null}
           </div>
-          <Panel data={data} year={year} onYear={choose} hot={hot} outlines={outlines} onOutlines={setOutlines} />
+          <Panel data={data} year={year} onYear={choose} hot={hot} outlines={outlines} onOutlines={(v) => {
+            setOutlines(v)
+            if (!v) setHot(null)
+          }} failed={failed} />
         </div>
       </Window>
       <p className="win-caption">al-jawf_2019-2025 · switch the year in the title bar</p>
