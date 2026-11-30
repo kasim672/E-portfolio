@@ -1,113 +1,75 @@
 import { Mail, Phone } from 'lucide-react'
-import { contact } from '../data/portfolio'
+import { GelButton } from '../components/GelButton'
 import { GitHubIcon, LinkedInIcon } from '../components/icons/SocialIcons'
-import { Container } from '../components/Container'
-import { MotionSection } from '../components/MotionSection'
-import { SectionHeader } from '../components/SectionHeader'
+import { Window } from '../components/Window'
+import { contact, nav } from '../data/portfolio'
 
-export default function Contact() {
+export function Contact() {
   return (
-    <MotionSection
-      id="contact"
-      ariaLabelledby="contact-heading"
-      className="py-[var(--spacing-section)]"
-    >
-      <Container>
-        <SectionHeader
-          eyebrow="Hello"
-          title="Contact"
-          titleId="contact-heading"
-          description="Reach out for collaborations, research opportunities, or ML engineering roles."
-        />
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <a
-            href={`mailto:${contact.email}`}
-            className="group flex items-start gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-5 shadow-sm transition hover:border-[var(--color-accent)]/45 hover:shadow-md"
-          >
-            <span
-              className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-accent)]/10 text-[var(--color-accent)]"
-              aria-hidden
-            >
-              <Mail className="size-5" />
-            </span>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
-                Email
+    <section id="contact" className="mx-auto max-w-[1060px] px-5 pb-10 pt-32">
+      <h2 className="sr-only">contact</h2>
+      <div className="relative">
+        <Window title="contact.sh" variant="dark">
+          <div className="flex flex-col gap-8 px-6 py-8 sm:px-9 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-[34rem]">
+              <p className="font-mono text-[clamp(1.2rem,2.4vw,1.6rem)] text-white">{'< open to research internships >'}</p>
+              <p className="mt-4 font-mono text-[14px] leading-[1.7] text-[#a9a9a9]">
+                if you work on earth observation, medical imaging or grounded llm agents and could use an extra pair of
+                hands, i would love to hear from you.
               </p>
-              <p className="mt-1 text-sm font-medium text-[var(--color-fg)] group-hover:text-[var(--color-accent-hover)]">
-                {contact.email}
+              <p className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[13px] text-[#8e8e8e]">
+                <a className="text-[#d8d8d8] hover:text-white" href={`mailto:${contact.email}`}>
+                  {contact.email}
+                </a>
+                <a className="inline-flex items-center gap-1.5 text-[#d8d8d8] hover:text-white" href={contact.phoneHref}>
+                  <Phone size={13} strokeWidth={2.2} aria-hidden />
+                  {contact.phone}
+                </a>
               </p>
             </div>
-          </a>
-
-          <a
-            href={contact.phoneHref}
-            className="group flex items-start gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-5 shadow-sm transition hover:border-[var(--color-accent)]/45 hover:shadow-md"
-          >
-            <span
-              className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-accent)]/10 text-[var(--color-accent)]"
-              aria-hidden
-            >
-              <Phone className="size-5" />
-            </span>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
-                Phone
-              </p>
-              <p className="mt-1 text-sm font-medium text-[var(--color-fg)] group-hover:text-[var(--color-accent-hover)]">
-                {contact.phone}
-              </p>
+            <div className="flex flex-wrap gap-3 md:flex-col md:items-stretch">
+              <GelButton href={`mailto:${contact.email}`} icon={<Mail size={18} strokeWidth={2.2} aria-hidden />}>
+                email kasim
+              </GelButton>
+              <div className="flex gap-2.5">
+                <GelButton href={contact.github} size="sm" tone="white" external icon={<GitHubIcon width={13} height={13} />}>
+                  github
+                </GelButton>
+                <GelButton href={contact.linkedin} size="sm" tone="white" external icon={<LinkedInIcon width={13} height={13} />}>
+                  linkedin
+                </GelButton>
+              </div>
             </div>
-          </a>
+          </div>
+        </Window>
+        <span className="sticker-pill absolute -bottom-5 -right-2 rotate-[-6deg] md:-top-5 md:bottom-auto md:-right-3 md:rotate-[7deg]" aria-hidden>
+          works on my gpu
+        </span>
+      </div>
+    </section>
+  )
+}
 
-          <a
-            href={contact.github}
-            target="_blank"
-            rel="noreferrer noopener"
-            aria-label="Kasim Ghanchi on GitHub (opens in a new tab)"
-            className="group flex items-start gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-5 shadow-sm transition hover:border-[var(--color-accent)]/45 hover:shadow-md"
-          >
-            <span
-              className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-accent)]/10 text-[var(--color-accent)]"
-              aria-hidden
-            >
-              <GitHubIcon className="size-5" />
-            </span>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
-                GitHub
-              </p>
-              <p className="mt-1 text-sm font-medium text-[var(--color-fg)] group-hover:text-[var(--color-accent-hover)]">
-                github.com/kasim672
-              </p>
-            </div>
+export function Footer() {
+  return (
+    <footer className="mx-auto mt-16 max-w-[1180px] border-t-2 border-dotted border-black/20 px-5 pb-12 pt-8 text-[12.5px] text-ink-3">
+      <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+        <p>© 2026 Kasim Ishaque Ghanchi · made in mumbai</p>
+        <nav aria-label="footer" className="flex flex-wrap gap-x-5 gap-y-2">
+          {nav.map((item) => (
+            <a key={item.id} href={`#${item.id}`} className="hover:text-ink">
+              {item.label}
+            </a>
+          ))}
+          <a href="#top" className="hover:text-ink">
+            back to top
           </a>
-
-          <a
-            href={contact.linkedin}
-            target="_blank"
-            rel="noreferrer noopener"
-            aria-label="Kasim Ghanchi on LinkedIn (opens in a new tab)"
-            className="group flex items-start gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-5 shadow-sm transition hover:border-[var(--color-accent)]/45 hover:shadow-md"
-          >
-            <span
-              className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-accent)]/10 text-[var(--color-accent)]"
-              aria-hidden
-            >
-              <LinkedInIcon className="size-5" />
-            </span>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-muted)]">
-                LinkedIn
-              </p>
-              <p className="mt-1 text-sm font-medium text-[var(--color-fg)] group-hover:text-[var(--color-accent-hover)]">
-                linkedin.com/in/kasimghanchi
-              </p>
-            </div>
-          </a>
-        </div>
-      </Container>
-    </MotionSection>
+        </nav>
+      </div>
+      <p className="mt-6 max-w-[62rem] leading-[1.6]">
+        Satellite imagery: Sentinel-2 cloudless by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2019,
+        2023 and 2025), licensed CC BY-NC-SA 4.0. Type: Mona Sans and Monaspace by GitHub.
+      </p>
+    </footer>
   )
 }

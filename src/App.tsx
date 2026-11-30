@@ -1,36 +1,27 @@
-import { lazy, Suspense } from 'react'
-import { Footer } from './components/Footer'
-import { Header } from './components/Header'
-import { LoadingSections } from './components/LoadingSections'
-import { SkipLink } from './components/SkipLink'
-import { Hero } from './sections/Hero'
-
-const About = lazy(() => import('./sections/About'))
-const CurrentRole = lazy(() => import('./sections/CurrentRole'))
-const Projects = lazy(() => import('./sections/Projects'))
-const Skills = lazy(() => import('./sections/Skills'))
-const Education = lazy(() => import('./sections/Education'))
-const Contact = lazy(() => import('./sections/Contact'))
+import { MenuBar } from './components/MenuBar'
+import { About } from './sections/About'
+import { Contact, Footer } from './sections/Contact'
+import { Desk } from './sections/Desk'
+import { FieldMap } from './sections/FieldMap'
+import { Research } from './sections/Research'
+import { Shipped } from './sections/Shipped'
+import { System } from './sections/System'
 
 export default function App() {
   return (
     <>
-      <SkipLink />
-      <Header />
-      <main
-        id="main"
-        tabIndex={-1}
-        className="outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--color-bg-elevated)]"
-      >
-        <Hero />
-        <Suspense fallback={<LoadingSections />}>
-          <About />
-          <CurrentRole />
-          <Projects />
-          <Skills />
-          <Education />
-          <Contact />
-        </Suspense>
+      <a href="#research" className="sr-only-focusable left-3 top-3 z-[200] rounded-md bg-white px-3 py-2 shadow">
+        skip to research
+      </a>
+      <MenuBar />
+      <main>
+        <Desk />
+        <FieldMap />
+        <Research />
+        <About />
+        <Shipped />
+        <System />
+        <Contact />
       </main>
       <Footer />
     </>

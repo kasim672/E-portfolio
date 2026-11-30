@@ -1,0 +1,225 @@
+@layer components {
+  .desk {
+    position: relative;
+  }
+
+  @media (min-width: 768px) {
+    .desk {
+      min-height: max(720px, calc(100svh - 44px));
+      max-height: 980px;
+      overflow: hidden;
+    }
+  }
+
+  .desk-item {
+    position: absolute;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .desk-item:active {
+    cursor: grabbing;
+  }
+
+  .desk-item .win {
+    transition: box-shadow 0.2s ease;
+  }
+
+  .desk-item[data-dragging='true'] .win {
+    box-shadow:
+      0 4px 8px -2px rgb(0 0 0 / 0.12),
+      0 26px 50px -14px rgb(0 0 0 / 0.34),
+      0 50px 90px -40px rgb(0 0 0 / 0.3);
+  }
+
+  .desk-title {
+    font-size: clamp(3.4rem, 8.4vw, 6rem);
+    font-weight: 760;
+    font-stretch: 96%;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+
+  .desk-tagline {
+    max-width: 30ch;
+    color: #262626;
+    font-size: clamp(1.1rem, 1.7vw, 1.42rem);
+    font-weight: 450;
+    line-height: 1.32;
+    letter-spacing: -0.012em;
+  }
+
+  .desk-hint {
+    color: #5c5c5c;
+    font-family: var(--font-hand);
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  /* desktop icons */
+  .icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 104px;
+    padding: 6px 4px 4px;
+    border-radius: 8px;
+    background: none;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .icon-label {
+    max-width: 100%;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12.5px;
+    line-height: 1.35;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .icon:hover .icon-art {
+    filter: brightness(1.05);
+  }
+
+  .icon:focus-visible,
+  .icon[data-selected='true'] {
+    outline: none;
+  }
+
+  .icon:focus-visible .icon-label,
+  .icon[data-selected='true'] .icon-label {
+    background: var(--color-aqua);
+    color: #fff;
+  }
+
+  .icon:focus-visible .icon-art,
+  .icon[data-selected='true'] .icon-art {
+    filter: brightness(0.86);
+  }
+
+  /* stickers and notes */
+  .nametag {
+    width: 184px;
+    overflow: hidden;
+    border: 3px solid #fff;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.08),
+      0 12px 22px -10px rgb(0 0 0 / 0.4);
+  }
+
+  .nametag-head {
+    padding: 7px 0 6px;
+    background: linear-gradient(180deg, #e2483f, #c9302a);
+    color: #fff;
+    text-align: center;
+  }
+
+  .nametag-hello {
+    font-size: 24px;
+    font-weight: 850;
+    font-stretch: 118%;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  .nametag-small {
+    margin-top: 3px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .nametag-name {
+    padding: 12px 0 16px;
+    color: #1d1d1d;
+    font-family: var(--font-hand);
+    font-size: 36px;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .sticky {
+    width: 206px;
+    padding: 16px 16px 20px;
+    background: linear-gradient(180deg, #fff8ad 0%, #fff07c 100%);
+    box-shadow:
+      0 1px 1px rgb(0 0 0 / 0.08),
+      0 14px 24px -12px rgb(0 0 0 / 0.38);
+    color: #3b3400;
+    font-family: var(--font-hand);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .sticker-pill {
+    display: inline-block;
+    padding: 9px 16px 10px;
+    border: 3px solid #fff;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #d9f77c, #b8e64a);
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.08),
+      0 10px 20px -10px rgb(0 0 0 / 0.45);
+    color: #213500;
+    font-family: var(--font-hand);
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .kaomoji {
+    color: #6d6d6d;
+    font-family: var(--font-mono);
+    font-size: 17px;
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  .reopen {
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    z-index: 60;
+    translate: -50% 0;
+  }
+
+  .term {
+    padding: 12px 14px 14px;
+    color: #d9d9d9;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+
+  .term .prompt {
+    color: #7fd18b;
+  }
+
+  .term .dim {
+    color: #8e8e8e;
+  }
+
+  .term .hot {
+    color: #ffd866;
+  }
+
+  /* mobile desk strip */
+  .desk-strip {
+    display: flex;
+    gap: 16px;
+    padding: 6px 20px 28px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .desk-strip > * {
+    flex: none;
+    scroll-snap-align: center;
+  }
+}

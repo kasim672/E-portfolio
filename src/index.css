@@ -1,28 +1,41 @@
 @import 'tailwindcss';
+@import './styles/chrome.css';
+@import './styles/desk.css';
+@import './styles/sections.css';
 
-/* Soft Ivory + Indigo Tech (light) */
 @theme {
-  --font-family-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-family-display: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Monaspace Neon', ui-monospace, 'SFMono-Regular', monospace;
+  --font-hand: 'Monaspace Radon', 'Monaspace Neon', ui-monospace, monospace;
 
-  --color-bg: #f5f3ef;
-  --color-bg-elevated: #ffffff;
-  --color-bg-secondary: #ede9e3;
-  --color-border: #ede9e3;
-  --color-fg: #111827;
-  --color-muted: #4b5563;
-  --color-accent: #4f46e5;
-  --color-accent-hover: #6366f1;
-  --color-highlight: #10b981;
-  --color-highlight-hover: #059669;
+  --color-desk: #f2f2f0;
+  --color-ink: #121212;
+  --color-ink-2: #474747;
+  --color-ink-3: #666666;
+  --color-line: rgb(0 0 0 / 0.12);
+  --color-aqua: #2f7df5;
+  --color-aqua-ink: #0a2552;
+  --color-hl: #fff09a;
+  --color-ssl: #23905a;
+  --color-imagenet: #8b95a7;
 
-  --spacing-section: clamp(4rem, 8vw, 7rem);
+  --color-tint-coral: #f6d3cc;
+  --color-tint-lilac: #e0d8f6;
+  --color-tint-reef: #c5e7e9;
+  --color-tint-rose: #f4d3e0;
+  --color-tint-ndvi: #d6ebc7;
+  --color-tint-sand: #f1e3c3;
+  --color-tint-sky: #cfe2f7;
+  --color-tint-mint: #cdeedd;
 }
 
 @layer base {
   html {
     color-scheme: light;
     scroll-behavior: smooth;
+    scroll-padding-top: 64px;
+    scrollbar-color: rgb(0 0 0 / 0.28) transparent;
+    scrollbar-width: thin;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -32,19 +45,75 @@
   }
 
   body {
-    @apply m-0 min-h-dvh bg-[var(--color-bg)] font-sans text-[var(--color-muted)] antialiased;
-    font-family: var(--font-family-sans);
-  }
-
-  .font-display {
-    font-family: var(--font-family-display);
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-desk);
+    background-image: radial-gradient(circle at 1px 1px, rgb(0 0 0 / 0.1) 1px, transparent 1.3px);
+    background-size: 28px 28px;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    caret-color: var(--color-aqua);
+    overflow-x: clip;
   }
 
   ::selection {
-    @apply bg-[var(--color-accent)]/15 text-[var(--color-fg)];
+    background: #cfe3ff;
+    color: var(--color-ink);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgb(0 0 0 / 0.25);
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+  }
+
+  a {
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-4 outline-[var(--color-accent)];
+    outline: 2.5px solid var(--color-aqua);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility sr-only-focusable {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+
+  &:focus {
+    width: auto;
+    height: auto;
+    clip-path: none;
   }
 }
