@@ -132,7 +132,10 @@ export function Dock() {
     let frame = 0
     const check = () => {
       frame = 0
-      setVisible(window.scrollY > window.innerHeight * 0.7)
+      const form = document.querySelector('#contact form')
+      const formRect = form?.getBoundingClientRect()
+      const overForm = !!formRect && formRect.top < window.innerHeight && formRect.bottom > 0
+      setVisible(window.scrollY > window.innerHeight * 0.7 && !overForm)
     }
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(check)
