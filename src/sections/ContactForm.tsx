@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Check, LoaderCircle, Mail, Send } from 'lucide-react'
 import { Window } from '../components/Window'
 import { contact } from '../data/portfolio'
-import { EMAIL_MAX, MESSAGE_MAX, NAME_MAX, ORG_MAX, sendEnquiry, TOPICS, validate, type Enquiry } from '../lib/contact'
+import { EMAIL_MAX, MESSAGE_MAX, NAME_MAX, sendEnquiry, TOPICS, validate, type Enquiry } from '../lib/contact'
 
 const EMPTY: Enquiry = { name: '', email: '', organisation: '', topic: 'research internship', message: '', _gotcha: '' }
 type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent'; to: string } | { kind: 'error'; error: string }
@@ -38,14 +38,14 @@ export function ContactForm() {
     setStatus((s) => (s.kind === 'sent' || s.kind === 'error' ? { kind: 'idle' } : s))
   }
   const blur = (key: keyof Enquiry) => () => setTouched((t) => ({ ...t, [key]: true }))
-  const ids = { name: `${uid}-name`, email: `${uid}-email`, org: `${uid}-org`, message: `${uid}-message` }
+  const ids = { name: `${uid}-name`, email: `${uid}-email`, message: `${uid}-message` }
 
   const onSubmit = async (event: FormEvent) => {
     event.preventDefault()
-    setTouched({ name: true, email: true, organisation: true, message: true })
-    const firstInvalid = (['name', 'email', 'organisation', 'message'] as const).find((k) => errors[k])
+    setTouched({ name: true, email: true, message: true })
+    const firstInvalid = (['name', 'email', 'message'] as const).find((k) => errors[k])
     if (firstInvalid) {
-      const target = { name: ids.name, email: ids.email, organisation: ids.org, message: ids.message }[firstInvalid]
+      const target = { name: ids.name, email: ids.email, message: ids.message }[firstInvalid]
       document.getElementById(target)?.focus()
       return
     }
@@ -82,7 +82,7 @@ export function ContactForm() {
               {sending ? 'sending' : 'send'}
             </button>
             <span id={`${uid}-hint`} className="text-[12.5px] text-ink-3">
-              all fields except organisation are required
+              all fields are required
             </span>
           </div>
 
@@ -109,7 +109,7 @@ export function ContactForm() {
             />
           </Field>
 
-          <Field id={ids.email} label="reply to" error={show('email')}>
+          <Field id={ids.email} label="email" error={show('email')}>
             <input
               id={ids.email}
               type="email"
@@ -117,28 +117,13 @@ export function ContactForm() {
               autoComplete="email"
               inputMode="email"
               maxLength={EMAIL_MAX}
-              placeholder="you@university.edu"
+              placeholder="your@email.com"
               value={data.email}
               onChange={(e) => set('email', e.target.value)}
               onBlur={blur('email')}
               aria-invalid={!!show('email')}
               aria-describedby={show('email') ? `${ids.email}-error` : undefined}
               required
-            />
-          </Field>
-
-          <Field id={ids.org} label="lab / org" error={show('organisation')}>
-            <input
-              id={ids.org}
-              className="mail-input"
-              autoComplete="organization"
-              maxLength={ORG_MAX}
-              placeholder="optional"
-              value={data.organisation}
-              onChange={(e) => set('organisation', e.target.value)}
-              onBlur={blur('organisation')}
-              aria-invalid={!!show('organisation')}
-              aria-describedby={show('organisation') ? `${ids.org}-error` : undefined}
             />
           </Field>
 

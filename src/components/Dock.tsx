@@ -63,6 +63,8 @@ function DockItem({
   })
   const target = useTransform(distance, [-RANGE, 0, RANGE], [BASE, PEAK, BASE])
   const size = useSpring(target, { stiffness: 380, damping: 26, mass: 0.6 })
+  // The tile grows upward past the 48px item, so the label follows its top edge.
+  const tipBottom = useTransform(size, (s) => s + 10)
   const Icon = item.icon
 
   return (
@@ -84,6 +86,7 @@ function DockItem({
         {tip && (
           <motion.span
             className="dock-tip font-sans"
+            style={{ bottom: magnify ? tipBottom : BASE + 10 }}
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
